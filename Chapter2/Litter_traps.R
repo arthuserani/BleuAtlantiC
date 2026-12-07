@@ -44,42 +44,6 @@ data_susp <- data_traps %>%
   filter(position == "suspendu")
 
 
-# #------------------------------------------------------------------------------------
-# ##1 graphe par Time Point
-# # Calcul des moyennes par Study_Site, Station, Time_point
-# data_moyenne <- data_susp %>%
-#   group_by(Study_Site, Station, Time_point) %>%
-#   summarise(across(starts_with("Masse_"), mean, na.rm = TRUE), .groups = "drop")
-# 
-# # Mise au format long
-# data_long <- data_moyenne %>%
-#   pivot_longer(cols = starts_with("Masse_"),
-#                names_to = "Type_masse",
-#                values_to = "Valeur_masse") %>%
-#   filter(Type_masse != "Masse_total") %>%
-#   mutate(ID = Station)  
-# 
-# # Fonction pour générer un plot pour un site et un time_point
-# make_plot <- function(site, time_point) {
-#   data_long %>%
-#     filter(Study_Site == site, Time_point == time_point) %>%
-#     ggplot(aes(x = ID, y = Valeur_masse, fill = Type_masse)) +
-#     geom_bar(stat = "identity") +
-#     labs(title = paste(site, "-", time_point), x = "Station", y = "Mean mass (g)") +
-#     theme_minimal() +
-#     theme(axis.text.x = element_text(angle = 45, hjust = 1))
-# }
-# 
-# # Créer les 6 plots
-# plots_babin <- map(c("T1", "T2", "T3"), ~ make_plot("Babin", .x))
-# plots_rs    <- map(c("T1", "T2", "T3"), ~ make_plot("RS", .x))
-# 
-# windows()
-# # Assembler en 2 lignes avec patchwork
-# (plots_babin[[1]] + plots_babin[[2]] + plots_babin[[3]]) /
-#   (plots_rs[[1]] + plots_rs[[2]] + plots_rs[[3]]) +
-#   plot_layout(guides = "collect") & theme(legend.position = "bottom")
-#------------------------------------------------------------------------------------
 
 
 # 1. Renommer les stations selon le site
