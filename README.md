@@ -1,4 +1,4 @@
-# BleuPacifiC_Physics
+# BleuAtlantiC
 
 This repository contains the physics-related study of the **BleuPacifiC project**, which investigates the impact of sea level rise on Guadeloupean mangrove ecosystems.
 
